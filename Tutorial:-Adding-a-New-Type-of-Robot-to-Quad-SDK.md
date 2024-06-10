@@ -24,8 +24,6 @@ In the `/quad_utils` package, modify the following:
 
 - Add a `/quad_utils/config/<robot_name>.yaml` file. 
 
-Most launch files default to `robot_type:=spirit`. When calling any launch file with robot_type as an argument, include: `robot_type:=<robot_name>`
-
 ***
 
 ## 2. Modify Launch Files
@@ -38,6 +36,8 @@ Most launch files default to `robot_type:=spirit`. When calling any launch file 
         <param name="robot_description" command="cat $(find <robot_name>_description)/urdf/<robot_name>.urdf" />
     </group>
 ```
+Most launch files default to `robot_type:=spirit`. When calling any launch file with robot_type as an argument, include: `robot_type:=<robot_name>`
+
 
 **Successful completion of steps 1 and 2 can be tested by launching the simulator**
 ```
