@@ -8,6 +8,7 @@ In the `/quad_simulator` package, modify the following:
 - Add a `/quad_simulator/<robot_name>_description` folder which contains sdf and urdf to be loaded by Gazebo and RBDL. To enable the quadruped to work with the existing codes, the name of joints and links should be in the order of:
 
 **``body``** => **``8``** => **`hip0`** => **``0``** => **`upper0`** => **``1``** => **`lower0`** => **``jtoe0``** => **`toe0`** 
+
              => **``9``** - **`hip1`** - **``2``** - **`upper1`** - **``3``** - **`lower1`** - **``jtoe1``** - **`toe1`** 
 - **``10``** - **`hip2`** - **``4``** - **`upper2`** - **``5``** - **`lower2`** - **``jtoe2``** - **`toe2`** 
 - **``11``** - **`hip3`** - **``6``** - **`upper3`** - **``7``** - **`lower3`** - **``jtoe3``** - **`toe3`** 
