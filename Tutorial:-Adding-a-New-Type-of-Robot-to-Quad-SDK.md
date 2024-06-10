@@ -22,7 +22,7 @@ gz sdf -p urdf/<robot_name>.urdf > sdf_mesh/<robot_name>.sdf
 
 In the `/quad_utils` package, modify the following:
 
-- Add a `/quad_utils/config/<robot_name>.yaml` file. 
+- Add a `/quad_utils/config/<robot_name>.yaml` file based on the robot's actual parameters 
 
 ***
 
