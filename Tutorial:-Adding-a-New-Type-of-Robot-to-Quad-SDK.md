@@ -27,7 +27,8 @@ In the `/quad_utils` package, modify the following:
 ***
 
 ## 2. Modify Launch Files
-`/quad_utils/launch`
+In the `/quad_utils/launch` package, modify the following:
+
 - Add case to use robot_name_description files in `load_robot_params.launch` and `load_global_params.launch`
 ```
     <group if="$(eval arg('robot_type') == '<robot_name>')">
