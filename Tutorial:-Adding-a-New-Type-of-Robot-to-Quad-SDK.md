@@ -37,7 +37,7 @@ In the `/quad_utils/launch` package, modify the following:
         <param name="robot_description" command="cat $(find <robot_name>_description)/urdf/<robot_name>.urdf" />
     </group>
 ```
-Most launch files default to `robot_type:=spirit`. When calling any launch file with robot_type as an argument, include: `robot_type:=<robot_name>`
+Most launch files default to `robot_type:=spirit`. When calling any launch file with robot_type as an argument, change it to: `robot_type:=<robot_name>`
 
 
 **Successful completion of steps 1 and 2 can be tested by launching the simulator**
