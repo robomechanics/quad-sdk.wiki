@@ -68,7 +68,7 @@ Robot should drop into environment in sitting position.
 	- eval_jack_g_<robot_name>.h
 - Add references to newly generated nmpc files
 	- Add to add_library(…) list in `/nmpc_controller/CMakeLists.txt`
-	- Add include statements in `/nmpc_controller/quad_nlp.h`
+	- Add include statements in `/nmpc_controller/include/nmpc_controller/quad_nlp.h`
 - In `/nmpc_controller/include/nmpc_controller/quad_nlp.h`
 	- add **ROBOT_NAME**  to `enum SystemID { }`
 	- modify `static const int num_sys_id_ = 6` to match number of elements in `enum SystemID { }`
