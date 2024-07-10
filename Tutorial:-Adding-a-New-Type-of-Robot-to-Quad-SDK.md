@@ -71,7 +71,7 @@ Robot should drop into environment in sitting position.
 	- Add include statements in `/nmpc_controller/include/nmpc_controller/quad_nlp.h`
 - In `/nmpc_controller/include/nmpc_controller/quad_nlp.h`
 	- add **ROBOT_NAME**  to `enum SystemID { }`
-	- modify `static const int num_sys_id_ = 6` to match number of elements in `enum SystemID { }`
+	- modify `static const int num_sys_id_` to match number of elements in `enum SystemID { }`
 - In `/nmpc_controller/src/nmpc_controller.cpp`
     - Add case to `switch (robot_id_)` with `robot_ns_` string and default_system `SystemID`
     - Ensure case number matches order in `enum SystemID { }` list from *quad_nlp.h*
