@@ -58,7 +58,7 @@ Robot should drop into environment in sitting position.
 
 
 ## 4. Implement Custom NMPC Controller Files
-- Upload generated .cpp files to `/nmpc_controller/gen/`
+- Upload generated .cpp files to `/nmpc_controller/src/gen/`
 	- eval_g_<robot_name>.cpp
 	- eval_hess_g_<robot_name>.cpp
 	- eval_jack_g_<robot_name>.cpp
