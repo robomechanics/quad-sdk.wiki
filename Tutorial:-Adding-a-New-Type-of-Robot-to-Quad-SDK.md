@@ -42,7 +42,7 @@ Most launch files default to `robot_type:=spirit`. When calling any launch file 
 
 **Successful completion of steps 1 and 2 can be tested by launching the simulator**
 ```
-roslaunch quad_utils quad_gazebo.launch robot_type:="<robot_name>"`
+roslaunch quad_utils quad_gazebo.launch robot_type:="<robot_name>"
 ```
 Robot should drop into environment in sitting position.
 
