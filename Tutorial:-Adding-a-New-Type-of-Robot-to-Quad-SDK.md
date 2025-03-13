@@ -75,7 +75,7 @@ Robot should drop into environment in sitting position.
 - In `/nmpc_controller/src/nmpc_controller.cpp`
     - Add case to `switch (robot_id_)` with `robot_ns_` string and default_system `SystemID`
     - Ensure case number matches order in `enum SystemID { }` list from *quad_nlp.h*
-- In `/nmpc_controller/src/quad_nlp.cpp`
+- In `/nmpc_controller/src/quad_nlp_utils.cpp`
     - load basic leg controller functions for the **Robot_NAME** platform
 
 ***
