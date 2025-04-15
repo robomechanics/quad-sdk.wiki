@@ -106,7 +106,7 @@ roslaunch quad_utils quad_gazebo.launch robot_type:="<robot_name>"
 rostopic pub /robot_1/control/mode std_msgs/UInt8 "data: 1"
 
 # Walk with global planner
-roslaunch quad_utils planning.launch reference:=gbpl
+roslaunch quad_utils quad_plan.launch reference:=gbpl
 ```
 
 ***
