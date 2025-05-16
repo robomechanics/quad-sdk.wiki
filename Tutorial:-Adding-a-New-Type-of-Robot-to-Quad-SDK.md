@@ -112,4 +112,4 @@ roslaunch quad_utils quad_plan.launch reference:=gbpl
 ***
 
 ## 7. Tune Parameters
-If the robot model is not working correctly in simulation, tune the robot's parameters in `/quad_utils/config/<robot_name>.yaml` and the `desired_height` parameter in `/local_planner/local_planner.yaml`
+If the robot model is not working correctly in simulation, tune the robot's parameters in `/quad_utils/config/<robot_name>.yaml` and the `desired_height` parameter in `/local_planner/local_planner.yaml`. Editing Joint Velocity and Torque Limits in Quad_KD.h are also advisable. 
