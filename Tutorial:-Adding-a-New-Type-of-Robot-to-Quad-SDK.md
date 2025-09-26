@@ -1,4 +1,4 @@
-Users can add a new robot to Quad-SDK by adding a number of files describing their robot. Unitree A1 and Ghost Spirit 40 are currently supported and can be used as examples when adding a new robot. 
+Users can add a new robot to Quad-SDK by adding a number of files describing their robot. Unitree A1, Unitree Go2, and Ghost Spirit 40 are currently supported and can be used as examples when adding a new robot. 
 
 ***
 
@@ -51,7 +51,7 @@ Robot should drop into environment in sitting position.
 ## 3. Generate NMPC Controller Files
 * Install Matlab
     * Ensure Matlab's "Symbolic Math Toolbox" is included in installation
-    * Install Casadi for Matlab (https://web.casadi.org/get/)
+    * Install Casadi 3.5.5 for Matlab (https://web.casadi.org/get/)
 * Download files from quad-sdk/nmpc_controller/scripts/
     * Change `parameter.name` on line 36 in main.m to your <robot_name>
 * Run matlab scripts to generate custom NMPC files 
