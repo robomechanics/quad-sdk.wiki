@@ -1,4 +1,4 @@
-Users can add a new robot to Quad-SDK by adding a number of files describing their robot. Unitree A1, Unitree Go2, and Ghost Spirit 40 are currently supported and can be used as examples when adding a new robot. 
+Users can add a new robot to Quad-SDK by adding a number of files describing their robot. Unitree A1, Unitree Go1, Unitree Go2, Boston Dynamics Spot, Ghost Spirit 40, and Ghost Vision 60 are currently supported and can be used as examples when adding a new robot. 
 
 ***
 
