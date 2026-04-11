@@ -6,6 +6,21 @@ Users can add a new robot to Quad-SDK by adding a number of files describing the
 In the `/quad_simulator` package, modify the following: 
 
 - Add a `/quad_simulator/<robot_name>_description` folder which contains sdf and urdf to be loaded by Gazebo and RBDL. The folder structure should look like this:
+```
+<robot_name>_description/
+├── models/
+│   └── <robot_name>/
+│       ├── dae/             # Visual/collision meshes (DAE format)
+│       ├── meshes/          # Additional mesh assets
+│       ├── urdf/            # URDF definitions
+│       ├── xacro/           # Parameterized robot descriptions
+│       ├── <robot_name>.sdf.xacro  # Main Gazebo entry
+│       └── model.config     # Gazebo metadata
+├── CMakeLists.txt
+├── LICENSE
+└── package.xml
+```
+
 
 To enable the quadruped to work with the existing codes, the name of joints and links should be in the order of:
      - **body**
