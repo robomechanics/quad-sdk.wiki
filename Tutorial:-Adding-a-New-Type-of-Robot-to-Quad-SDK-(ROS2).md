@@ -64,6 +64,9 @@ Robot should drop into environment in sitting position.
     * Install Casadi 3.5.5 for Matlab (https://web.casadi.org/get/)
 * Download files from quad-sdk/nmpc_controller/scripts/
     * Change `parameter.name` on line 36 in main.m to your <robot_name>
+- Modify `main.m`
+  - Set `parameter.name` to `<robot_name>`
+  - Update the robot-specific physics parameters to match the new platform:
 * Run matlab scripts to generate custom NMPC files 
 
 
