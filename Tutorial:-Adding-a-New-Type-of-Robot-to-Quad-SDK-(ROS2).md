@@ -121,16 +121,17 @@ Robot should drop into environment in sitting position.
 - Add include statements for interface files in `robot_driver/include/robot_driver.h`
 
 
-**Successful completion of steps 1-6 can be tested by launching the simulator and standing the robot**
-```
+**Successful completion of steps 1–6 can be tested by launching the simulator and standing the robot**
+
+```bash
 # Launch simulator
-roslaunch quad_utils quad_gazebo.launch robot_type:="<robot_name>"
+ros2 launch quad_utils quad_gazebo.py 
 
 # Stand robot
-rostopic pub /robot_1/control/mode std_msgs/UInt8 "data: 1"
+ros2 topic pub /robot_1/control/mode std_msgs/msg/UInt8 "{data: 1}" --once
 
 # Walk with global planner
-roslaunch quad_utils quad_plan.launch reference:=gbpl
+ros2 launch quad_utils quad_plan.py
 ```
 
 ***
