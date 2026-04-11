@@ -13,6 +13,7 @@ In the `/quad_simulator` package, modify the following:
 │       ├── dae/             # Visual/collision meshes (DAE format)
 │       ├── meshes/          # Additional mesh assets
 │       ├── urdf/            # URDF definitions
+│       │   └── <robot_name>.urdf.xacro   # Top-level URDF (xacro)
 │       ├── xacro/           # Parameterized robot descriptions
 │       ├── <robot_name>.sdf.xacro  # Main Gazebo entry
 │       └── model.config     # Gazebo metadata
@@ -21,10 +22,9 @@ In the `/quad_simulator` package, modify the following:
 └── package.xml
 ```
 
-We recommend to change xacro files and generate the sdf and urdf through
+We recommend to change urdf xacro files to generate the sdf
 ```
-rosrun xacro xacro --inorder -o urdf/<robot_name>.urdf xacro/robot.xacro DEBUG:=false
-gz sdf -p urdf/<robot_name>.urdf > sdf_mesh/<robot_name>.sdf
+ros2 run xacro xacro models/<robot_name>/<robot_name>.sdf.xacro > <robot_name>.sdf
 ```
 
 In the `/quad_utils` package, modify the following:
