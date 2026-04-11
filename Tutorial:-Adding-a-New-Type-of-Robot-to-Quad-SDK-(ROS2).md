@@ -144,103 +144,74 @@ If the robot model is not behaving correctly in simulation, tune the robot param
 
 Key parameters to tune:
 
----
+- **Body height & geometry**
+  - `h_nom`, `desired_height`: nominal body height above ground  
+    - Too low → robot crouches / unstable contacts  
+    - Too high → legs overextend / poor tracking  
+  - `h_min`, `h_max`: bounds on body height  
+    - Must be consistent with robot kinematics  
 
-### **Body height & geometry**
-- `h_nom`, `desired_height`
-  - Nominal body height above ground  
-  - Too low → robot crouches / unstable contacts  
-  - Too high → legs overextend / poor tracking  
+- **Gait timing & foot trajectory**
+  - `period`: step cycle duration  
+    - Smaller → faster but less stable  
+    - Larger → slower but more stable  
+  - `ground_clearance`: swing foot height  
+    - Too low → foot scuffing  
+    - Too high → inefficient motion  
+  - `duty_cycles`, `phase_offsets`: define gait pattern  
 
-- `h_min`, `h_max`
-  - Bounds on body height  
-  - Must be consistent with robot kinematics  
+- **NMPC constraints**
+  - `nmpc_controller.body.x_lb / x_ub`: bounds on body state  
+  - `nmpc_controller.body.u_lb / u_ub`: ground reaction force limits  
+  - `nmpc_controller.feet.u_lb / u_ub`: foot force limits  
+  - These should reflect the **physical capabilities of the robot**
 
----
-
-### **Gait timing & foot trajectory**
-- `period`
-  - Step cycle duration  
-  - Smaller → faster but less stable  
-  - Larger → slower but more stable  
-
-- `ground_clearance`
-  - Swing foot height  
-  - Too low → foot scuffing  
-  - Too high → inefficient motion  
-
-- `duty_cycles`, `phase_offsets`
-  - Define gait pattern (walk, trot, etc.)
-
----
-
-### **NMPC constraints**
-- `nmpc_controller.body.x_lb / x_ub`
-  - Bounds on body state (position/orientation)
-
-- `nmpc_controller.body.u_lb / u_ub`
-  - Ground reaction force limits  
-
-- `nmpc_controller.feet.u_lb / u_ub`
-  - Foot force limits  
-
-👉 These should reflect the **physical capabilities of the robot**
-
----
-
-### **Joint limits**
-- `nmpc_controller.joints.x_lb / x_ub`
-  - Joint position and velocity limits  
+- **Joint limits**
+  - `nmpc_controller.joints.x_lb / x_ub`: joint position and velocity limits  
   - Must match URDF / hardware constraints  
+  - Incorrect limits can cause infeasible optimization or unstable motion  
 
-Incorrect limits can cause:
-- infeasible optimization
-- unstable or clipped motion  
+- **Controller gains**
+  - `stand_kp`, `stand_kd`, `stance_kp`, `stance_kd`, `swing_kp`, `swing_kd`  
+  - Higher `kp` → stiffer tracking (risk of oscillation)  
+  - Higher `kd` → more damping (slower response)  
 
----
+- **Nominal pose**
+  - `stand_joint_angles`, `sit_joint_angles`  
+  - Must be consistent with robot geometry and desired height  
 
-### **Controller gains**
-- `stand_kp`, `stand_kd`
-- `stance_kp`, `stance_kd`
-- `swing_kp`, `swing_kd`
+- **Motor limits**
+  - `motor_limits.torque`, `motor_limits.speed`  
+  - Too low → robot cannot stand  
+  - Too high → unrealistic or unstable simulation  
 
-Guidelines:
-- Higher `kp` → stiffer tracking (but oscillations)  
-- Higher `kd` → more damping (but slower response)  
+- **Joint configuration (critical)**
+  - Each leg defines joint mapping:
+    ```yaml
+    leg_0:
+      joints:
+        abad:
+          name: "8"
+          sign: 1.0
+          offset: 0.0
+    ```
+  - `name`: index of the joint in the URDF / simulator (must match exactly)  
+  - `sign`: direction of positive rotation  
+    - Use `-1` if the joint moves opposite of expected  
+  - `offset`: constant angle offset (radians) to align controller and URDF zero positions  
+  - These must match the URDF joint axis and default pose  
+  - Incorrect values will cause:
+    - inverted or mirrored leg motion  
+    - unstable standing behavior  
 
----
+- **Tuning strategy**
+  - Start from an existing robot (e.g., `go2.yaml`)  
+  - Tune in order:
+    1. Height (`h_nom`, `desired_height`)  
+    2. Joint mapping (`name`, `sign`, `offset`)  
+    3. Joint limits  
+    4. NMPC force bounds  
+    5. Gains (`kp`, `kd`)  
+    6. Gait timing (`period`, `ground_clearance`)  
 
-### **Nominal pose**
-- `stand_joint_angles`
-- `sit_joint_angles`
-
-Defines:
-- default configuration
-- initial stability  
-
-Must align with:
-- robot geometry
-- desired height  
-
----
-
-### **Motor limits**
-- `motor_limits.torque`
-- `motor_limits.speed`
-
-- Too low → robot cannot stand or move  
-- Too high → unrealistic simulation  
-
----
-
-### **Joint configuration (CRITICAL)**
-Each leg defines joint mapping:
-
-```yaml
-leg_0:
-  joints:
-    abad:
-      name: "8"
-      sign: 1.0
-      offset: 0.0
-```
+- See existing configurations such as: :contentReference[oaicite:0]{index=0}
