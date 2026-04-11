@@ -33,23 +33,20 @@ ros2 run xacro xacro models/<robot_name>/<robot_name>.sdf.xacro > <robot_name>.s
 In the `/quad_utils` package, modify the following:
 
 - Add a `/quad_utils/config/<robot_name>.yaml` file based on the robot's actual parameters  
-  - Follow the structure and formatting of existing robot configuration files (e.g., `go2.yaml`, `b2.yaml`) to ensure consistency.
+  - Follow the structure and formatting of existing robot configuration files (e.g., `spirit.yaml`, `go2.yaml`) to ensure consistency.
 
 ***
 
 ## 2. Modify Launch Files
 In the `/quad_utils/launch` package, modify the following:
 
-- Add case to use robot_name_description files in `robot_bringup.py` and `planning.py`
-```
-    <group if="$(eval arg('robot_type') == '<robot_name>')">
-        <rosparam command="load" file="$(find quad_utils)/config/<robot_name>.yaml" />
-        <param name="robot_description_sdf" textfile="$(find <robot_name>_description)/sdf_mesh/<robot_name>.sdf" />
-        <param name="robot_description" command="cat $(find <robot_name>_description)/urdf/<robot_name>.urdf" />
-    </group>
-```
-Most launch files default to `robot_type:=spirit`. When calling any launch file with robot_type as an argument, change it to: `robot_type:=<robot_name>`
-
+- Add a case for `<robot_name>` in `robot_bringup.py` and `planning.py`
+  - Follow the structure of existing robot entries (e.g., `spirit`, `go2`)
+  - Specify:
+    - `desc_pkg = "<robot_name>_description"`
+    - `urdf_file = "<robot_name>.urdf.xacro"`
+    - `sdf_file = "<robot_name>.sdf.xacro"`
+    - `config_file = "<robot_name>.yaml"`
 
 **Successful completion of steps 1 and 2 can be tested by launching the simulator**
 ```
