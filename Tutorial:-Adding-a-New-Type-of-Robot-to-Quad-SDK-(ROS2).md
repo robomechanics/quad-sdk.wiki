@@ -31,13 +31,6 @@ ros2 run xacro xacro models/<robot_name>/<robot_name>.sdf.xacro > <robot_name>.s
 ```bash
 $HOME/ros2_ws/install/<robot_name>_description/share/<robot_name>_description/models:
 ```
-
-This allows Gazebo to locate the robot model when using URIs such as:
-
-```xml
-<uri>model://<robot_name></uri>
-```
-
 Without this, the model and meshes may fail to load.
 
 In the `/quad_utils` package, modify the following:
