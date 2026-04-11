@@ -5,7 +5,9 @@ Users can add a new robot to Quad-SDK by adding a number of files describing the
 ## 1. Create Robot Description Files
 In the `/quad_simulator` package, modify the following: 
 
-- Add a `/quad_simulator/<robot_name>_description` folder which contains sdf and urdf to be loaded by Gazebo and RBDL. To enable the quadruped to work with the existing codes, the name of joints and links should be in the order of:
+- Add a `/quad_simulator/<robot_name>_description` folder which contains sdf and urdf to be loaded by Gazebo and RBDL. The folder structure should look like this:
+
+To enable the quadruped to work with the existing codes, the name of joints and links should be in the order of:
      - **body**
         - **8** → **hip0** → **0** → **upper0** → **1** → **lower0** → **jtoe0** → **toe0**
         - **9** → **hip1** → **2** → **upper1** → **3** → **lower1** → **jtoe1** → **toe1**
