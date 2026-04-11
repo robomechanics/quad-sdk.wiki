@@ -41,12 +41,13 @@ In the `/quad_utils` package, modify the following:
 In the `/quad_utils/launch` package, modify the following:
 
 - Add a case for `<robot_name>` in `robot_bringup.py` and `planning.py`
-  - Follow the structure of existing robot entries (e.g., `spirit`, `go2`)
-  - Specify:
+  - Follow the structure of existing robot entries (e.g., `spirit`, `go2`) specifying:
     - `desc_pkg = "<robot_name>_description"`
     - `urdf_file = "<robot_name>.urdf.xacro"`
     - `sdf_file = "<robot_name>.sdf.xacro"`
     - `config_file = "<robot_name>.yaml"`
+
+- Add `<robot_name>` to the description package map in `robot_driver.py` and `remote_driver.py`
 
 **Successful completion of steps 1 and 2 can be tested by launching the simulator**
 ```
