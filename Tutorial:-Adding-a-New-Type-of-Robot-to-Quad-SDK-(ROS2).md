@@ -28,9 +28,7 @@ ros2 run xacro xacro models/<robot_name>/<robot_name>.sdf.xacro > <robot_name>.s
 ```
 
 - In `/quad_simulator/setup_deps.sh`, add the robot description path to Gazebo’s resource search path. 
-```bash
-$HOME/ros2_ws/install/<robot_name>_description/share/<robot_name>_description/models:
-```
+  - Add `<robot_name>_description` models path to `GZ_SIM_RESOURCE_PATH`
 Without this, the model and meshes may fail to load.
 
 In the `/quad_utils` package, modify the following:
