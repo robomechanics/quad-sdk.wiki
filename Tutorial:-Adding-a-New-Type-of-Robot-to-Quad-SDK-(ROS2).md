@@ -161,7 +161,6 @@ Key parameters to tune:
   - `duty_cycles`, `phase_offsets`: define gait pattern  
 
 - **NMPC constraints**
-  - `nmpc_controller.body.x_lb / x_ub`: bounds on body state  
   - `nmpc_controller.body.u_lb / u_ub`: ground reaction force limits  
   - `nmpc_controller.feet.u_lb / u_ub`: foot force limits  
   - These should reflect the **physical capabilities of the robot**
@@ -204,14 +203,3 @@ Key parameters to tune:
     - inverted or mirrored leg motion  
     - unstable standing behavior  
 
-- **Tuning strategy**
-  - Start from an existing robot (e.g., `go2.yaml`)  
-  - Tune in order:
-    1. Height (`h_nom`, `desired_height`)  
-    2. Joint mapping (`name`, `sign`, `offset`)  
-    3. Joint limits  
-    4. NMPC force bounds  
-    5. Gains (`kp`, `kd`)  
-    6. Gait timing (`period`, `ground_clearance`)  
-
-- See existing configurations such as: :contentReference[oaicite:0]{index=0}
