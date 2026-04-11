@@ -5,7 +5,7 @@ Users can add a new robot to Quad-SDK by adding a number of files describing the
 ## 1. Create Robot Description Files
 In the `/quad_simulator` package, modify the following: 
 
-- Add a `/quad_simulator/<robot_name>_description` folder which contains sdf and urdf to be loaded by Gazebo and RBDL. The folder structure should look like this (or refer to existing robot description folders):
+- Add a `/quad_simulator/<robot_name>_description` folder which contains sdf and urdf to be loaded by Gazebo and Pinocchio. The folder structure should look like this (or refer to existing robot description folders):
 ```
 <robot_name>_description/
 ├── models/
