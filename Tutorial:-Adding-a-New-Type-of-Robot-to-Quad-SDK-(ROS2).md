@@ -51,7 +51,8 @@ In the `/quad_utils/launch` package, modify the following:
 
 **Successful completion of steps 1 and 2 can be tested by launching the simulator**
 ```
-roslaunch quad_utils quad_gazebo.launch robot_type:="<robot_name>"
+ros2 launch quad_utils quad_gazebo.py \
+  robot_configs:='[{"name": "robot_1", "type": "<robot_name>", "controller": "inverse_dynamics", "init_pose": "-x 0.0 -y 0.0 -z 0.5"}]'
 ```
 Robot should drop into environment in sitting position.
 
