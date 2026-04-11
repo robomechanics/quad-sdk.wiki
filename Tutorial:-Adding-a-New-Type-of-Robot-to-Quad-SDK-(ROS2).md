@@ -40,7 +40,7 @@ In the `/quad_utils` package, modify the following:
 ## 2. Modify Launch Files
 In the `/quad_utils/launch` package, modify the following:
 
-- Add case to use robot_name_description files in `load_robot_params.launch` and `load_global_params.launch`
+- Add case to use robot_name_description files in `robot_bringup.py` and `planning.py`
 ```
     <group if="$(eval arg('robot_type') == '<robot_name>')">
         <rosparam command="load" file="$(find quad_utils)/config/<robot_name>.yaml" />
