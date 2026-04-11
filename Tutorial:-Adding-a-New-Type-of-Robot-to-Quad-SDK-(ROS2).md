@@ -75,26 +75,38 @@ Robot should drop into environment in sitting position.
 * Run matlab scripts to generate custom NMPC files 
 
 
+***
+
 ## 4. Implement Custom NMPC Controller Files
-- Upload generated .cpp files to `/nmpc_controller/src/gen/`
-	- eval_g_<robot_name>.cpp
-	- eval_hess_g_<robot_name>.cpp
-	- eval_jack_g_<robot_name>.cpp
-- Upload generated .h files to `/nmpc_controller/include/nnmpc_controller/gen/`
-	- eval_g_<robot_name>.h
-	- eval_hess_g_<robot_name>.h
-	- eval_jack_g_<robot_name>.h
-- Add references to newly generated nmpc files
-	- Add to add_library(…) list in `/nmpc_controller/CMakeLists.txt`
-	- Add include statements in `/nmpc_controller/include/nmpc_controller/quad_nlp.h`
-- In `/nmpc_controller/include/nmpc_controller/quad_nlp.h`
-	- add **ROBOT_NAME**  to `enum SystemID { }`
-	- modify `static const int num_sys_id_` to match number of elements in `enum SystemID { }`
-- In `/nmpc_controller/src/nmpc_controller.cpp`
-    - Add case to `switch (robot_id_)` with `robot_ns_` string and default_system `SystemID`
-    - Ensure case number matches order in `enum SystemID { }` list from *quad_nlp.h*
-- In `/nmpc_controller/src/quad_nlp_utils.cpp`
-    - load basic leg controller functions for the **Robot_NAME** platform
+
+- **Add generated source files**
+  - Copy `.cpp` files to `/nmpc_controller/src/gen/`
+    - `eval_g_<robot_name>.cpp`
+    - `eval_hess_g_<robot_name>.cpp`
+    - `eval_jack_g_<robot_name>.cpp`
+  - Copy `.h` files to `/nmpc_controller/include/nmpc_controller/gen/`
+    - `eval_g_<robot_name>.h`
+    - `eval_hess_g_<robot_name>.h`
+    - `eval_jack_g_<robot_name>.h`
+
+- **Register new NMPC files**
+  - Add the new `.cpp` files to `add_library(...)` in `/nmpc_controller/CMakeLists.txt`
+  - Add corresponding `#include` statements in `/nmpc_controller/include/nmpc_controller/quad_nlp.h`
+
+- **Update system definitions**
+  - In `/nmpc_controller/include/nmpc_controller/quad_nlp.h`:
+    - Add `<ROBOT_NAME>` to `enum SystemID { ... }`
+    - Update `static const int num_sys_id_` to match the total number of entries
+
+- **Update controller logic**
+  - In `/nmpc_controller/src/nmpc_controller.cpp`:
+    - Add a new case to `switch (robot_id_)`
+      - Map `robot_ns_` to the correct `SystemID`
+    - Ensure the case index matches the order defined in `enum SystemID`
+
+- **Load robot-specific utilities**
+  - In `/nmpc_controller/src/quad_nlp_utils.cpp`:
+    - Add support for `<ROBOT_NAME>` to load the appropriate leg controller functions
 
 ***
 
