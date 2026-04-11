@@ -65,7 +65,13 @@ Robot should drop into environment in sitting position.
 * Download files from quad-sdk/nmpc_controller/scripts/
     - Modify `main.m`
       - Set `parameter.name` to `<robot_name>`
-      - Update the robot-specific physics parameters to match the new platform (refer to the robot's urdf and existing commented parameter blocks from other robots),
+      - Update the robot-specific physics parameters to match the new platform (refer to the robot's urdf):
+         - `parameter.physics.sim2real_scale_factor`
+         - `parameter.physics.mass_body_body`
+         - `parameter.physics.mass_body_leg`
+         - `parameter.physics.hip_offset`
+         - `parameter.physics.inertia_body`
+      - Follow the structure of the existing robot definitions in the commented examples
 * Run matlab scripts to generate custom NMPC files 
 
 
