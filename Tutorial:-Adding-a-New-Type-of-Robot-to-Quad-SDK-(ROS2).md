@@ -137,4 +137,110 @@ ros2 launch quad_utils quad_plan.py
 ***
 
 ## 7. Tune Parameters
-If the robot model is not working correctly in simulation, tune the robot's parameters in `/quad_utils/config/<robot_name>.yaml` and the `desired_height` parameter in `/local_planner/local_planner.yaml`. Editing Joint Velocity and Torque Limits in Quad_KD.h are also advisable. 
+
+If the robot model is not behaving correctly in simulation, tune the robot parameters in:
+
+`/quad_utils/config/<robot_name>.yaml`
+
+Key parameters to tune:
+
+---
+
+### **Body height & geometry**
+- `h_nom`, `desired_height`
+  - Nominal body height above ground  
+  - Too low → robot crouches / unstable contacts  
+  - Too high → legs overextend / poor tracking  
+
+- `h_min`, `h_max`
+  - Bounds on body height  
+  - Must be consistent with robot kinematics  
+
+---
+
+### **Gait timing & foot trajectory**
+- `period`
+  - Step cycle duration  
+  - Smaller → faster but less stable  
+  - Larger → slower but more stable  
+
+- `ground_clearance`
+  - Swing foot height  
+  - Too low → foot scuffing  
+  - Too high → inefficient motion  
+
+- `duty_cycles`, `phase_offsets`
+  - Define gait pattern (walk, trot, etc.)
+
+---
+
+### **NMPC constraints**
+- `nmpc_controller.body.x_lb / x_ub`
+  - Bounds on body state (position/orientation)
+
+- `nmpc_controller.body.u_lb / u_ub`
+  - Ground reaction force limits  
+
+- `nmpc_controller.feet.u_lb / u_ub`
+  - Foot force limits  
+
+👉 These should reflect the **physical capabilities of the robot**
+
+---
+
+### **Joint limits**
+- `nmpc_controller.joints.x_lb / x_ub`
+  - Joint position and velocity limits  
+  - Must match URDF / hardware constraints  
+
+Incorrect limits can cause:
+- infeasible optimization
+- unstable or clipped motion  
+
+---
+
+### **Controller gains**
+- `stand_kp`, `stand_kd`
+- `stance_kp`, `stance_kd`
+- `swing_kp`, `swing_kd`
+
+Guidelines:
+- Higher `kp` → stiffer tracking (but oscillations)  
+- Higher `kd` → more damping (but slower response)  
+
+---
+
+### **Nominal pose**
+- `stand_joint_angles`
+- `sit_joint_angles`
+
+Defines:
+- default configuration
+- initial stability  
+
+Must align with:
+- robot geometry
+- desired height  
+
+---
+
+### **Motor limits**
+- `motor_limits.torque`
+- `motor_limits.speed`
+
+- Too low → robot cannot stand or move  
+- Too high → unrealistic simulation  
+
+---
+
+### **Joint configuration (CRITICAL)**
+Each leg defines joint mapping:
+
+```yaml
+leg_0:
+  joints:
+    abad:
+      name: "8"
+      sign: 1.0
+      offset: 0.0
+```
