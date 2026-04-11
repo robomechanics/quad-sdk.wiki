@@ -27,6 +27,19 @@ We recommend to change urdf xacro files to generate the sdf
 ros2 run xacro xacro models/<robot_name>/<robot_name>.sdf.xacro > <robot_name>.sdf
 ```
 
+- In `/quad_simulator/setup_deps.sh`, add the robot description path to Gazebo’s resource search path. 
+```bash
+$HOME/ros2_ws/install/<robot_name>_description/share/<robot_name>_description/models:
+```
+
+This allows Gazebo to locate the robot model when using URIs such as:
+
+```xml
+<uri>model://<robot_name></uri>
+```
+
+Without this, the model and meshes may fail to load.
+
 In the `/quad_utils` package, modify the following:
 
 - Add a `/quad_utils/config/<robot_name>.yaml` file based on the robot's actual parameters  
