@@ -5,7 +5,7 @@ Users can add a new robot to Quad-SDK by adding a number of files describing the
 ## 1. Create Robot Description Files
 In the `/quad_simulator` package, modify the following: 
 
-- Add a `/quad_simulator/<robot_name>_description` folder which contains sdf and urdf to be loaded by Gazebo and RBDL. The folder structure should look like this:
+- Add a `/quad_simulator/<robot_name>_description` folder which contains sdf and urdf to be loaded by Gazebo and RBDL. The folder structure should look like this (or refer to existing robot description folders):
 ```
 <robot_name>_description/
 ├── models/
@@ -29,7 +29,8 @@ ros2 run xacro xacro models/<robot_name>/<robot_name>.sdf.xacro > <robot_name>.s
 
 In the `/quad_utils` package, modify the following:
 
-- Add a `/quad_utils/config/<robot_name>.yaml` file based on the robot's actual parameters 
+- Add a `/quad_utils/config/<robot_name>.yaml` file based on the robot's actual parameters  
+  - Follow the structure and formatting of existing robot configuration files (e.g., `go2.yaml`, `b2.yaml`) to ensure consistency.
 
 ***
 
