@@ -134,9 +134,63 @@ ros2 topic pub /robot_1/control/mode std_msgs/msg/UInt8 "{data: 1}" --once
 ros2 launch quad_utils quad_plan.py
 ```
 
+## 7. Add MuJoCo Support
+
+To support a new robot in MuJoCo simulation, you will need the robot's `.xml` file and mesh assets placed in a `<robot_name>_mjc` directory.
+
+**Register the robot in the launch file**
+
+In `quad_utils/launch/quad_mujoco_bringup.py`, add an entry to `_ROBOT_FILES`:
+
+```python
+'<robot_name>': ('<robot_name>_description', '<robot_name>.urdf.xacro', '<robot_name>.xml', '<robot_name>.yaml'),
+```
+
+The four fields are: description package, URDF xacro, MuJoCo XML model, and config YAML.
+
+**Create a MuJoCo injection profile**
+
+In `quad_utils/launch/mujoco_profiles.py`, add a new profile dict and register it in `PROFILES`:
+
+```python
+_ROBOT_NAME_PROFILE = {
+    'odom_free_joint_name': 'floating_base',   # or 'floating_base_joint' — check the URDF
+    'initial_keyframe': 'home',
+    'joint_map': [
+        ('<ros2_control_name>', '<mujoco_joint_name>'),
+        ...
+    ],
+}
+
+PROFILES = {
+    ...
+    '<robot_name>': _ROBOT_NAME_PROFILE,
+}
+```
+
+- `odom_free_joint_name`: the floating-base free joint name as defined in the robot's URDF/MJCF
+- `initial_keyframe`: MuJoCo keyframe to use at startup (typically `"home"`)
+- `joint_map`: tuples mapping each `ros2_control` joint name to its MuJoCo actuator name. Note that some robots use numeric strings (e.g. `'0'`, `'1'`) while others use full joint name strings — check the robot's config YAML from step 1 to confirm which convention applies.
+
+**Prepare the MuJoCo XML model**
+
+In the robot's MuJoCo XML file (`<robot_name>.xml`), make two changes:
+
+1. Comment out the compiler line at the top:
+```xml
+<!-- <compiler angle="radian" meshdir="assets/"/> -->
+```
+
+2. Add a `home` keyframe defining the robot's initial spawn pose:
+```xml
+<keyframe>
+  <key name="home" qpos="..." ctrl="..."/>
+</keyframe>
+```
+The `qpos` values encode base position, orientation (quaternion), and joint angles at spawn. The `ctrl` values set the initial actuator targets. Both will vary by robot — refer to an existing robot's XML (e.g. `go2.xml`, `spirit.xml`) for the correct format.
 ***
 
-## 7. Tune Parameters
+## 8. Tune Parameters
 
 If the robot model is not behaving correctly in simulation, tune the robot parameters in:
 
